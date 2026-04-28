@@ -148,7 +148,6 @@ class Score:
         """
         """
         self.fonto = pg.font.SysFont(None, 30)
-        # self.color = (0, 0, 255)
         self.count = 0
         self.img = self.fonto.render(f"Score:{self.count}" , True, (0, 0, 255))
         self.rct = self.img.get_rect()
