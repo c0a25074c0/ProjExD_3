@@ -168,6 +168,8 @@ def main():
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
     bombs = []
+    multibeam = []
+
     for _ in range(NUM_OF_BOMBS):
         bomb = Bomb((255, 0, 0), 10)
         bombs.append(bomb)
@@ -181,7 +183,10 @@ def main():
                 return
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 # スペースキー押下でBeamクラスのインスタンス生成
-                beam = Beam(bird)            
+                beam = Beam(bird)
+                multibeam.append(beam)
+                    
+
         screen.blit(bg_img, [0, 0])
         
         for bomb in bombs:
@@ -206,6 +211,8 @@ def main():
                     pg.display.update()
                     time.sleep(1)
                     score.count += 1
+                    multibeam[i] = None
+                    
                  
 
         bombs = [bomb for bomb in bombs if bomb is not None]
